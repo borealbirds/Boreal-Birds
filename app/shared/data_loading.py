@@ -141,7 +141,9 @@ def load_abundance_data() -> pl.DataFrame:
     pl.DataFrame
         A Polars DataFrame containing the 'abundances' sheet metadata.
     """
-    return pl.read_excel(LANDBIRD_V5_RESULTS, sheet_name="abundances")
+    return pl.read_excel(LANDBIRD_V5_RESULTS, sheet_name="abundances").with_columns(
+    pl.col("year").cast(pl.String)
+)
 
 
 def load_importance_data() -> pl.DataFrame:
